@@ -1,0 +1,22 @@
+# Copy to config.yml (searched in ., ./config, /etc/vanxpi) and adjust.
+# Every key can also be set via env var: nested keys joined by "_",
+# upper-cased (MQTT_BROKER, SERIAL_PORT, DEVICE_MODE, ...). Env wins.
+mqtt:
+  broker: "tcp://localhost:1883"
+  topic_prefix: "autoterm"
+  # client_id_suffix: "01"   # client id = vanxpi-autoterm-controller-<suffix>; default: hostname
+  qos: 2
+  ha:
+    enabled: true              # Home Assistant MQTT discovery
+    discovery_prefix: "homeassistant"
+
+serial:
+  port: "/dev/ttyUSB0"         # 9600 baud, 8N1 (fixed)
+
+device:
+  mode: "hardware"             # hardware | virtual (in-process emulation, no heater needed)
+  model: "air2d"
+
+log:
+  level: "info"                # debug | info | warn | error
+  format: "console"            # console | json

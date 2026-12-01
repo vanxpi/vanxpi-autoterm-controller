@@ -1,0 +1,9 @@
+.git/
+.idea/
+bin/
+docs/
+app.log
+frame.bin
+*.md
+config.yml
+Dockerfile

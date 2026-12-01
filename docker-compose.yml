@@ -1,0 +1,26 @@
+# Local test stack: broker + controller with the virtual Air 2D device.
+#   docker compose up --build
+# MQTT on localhost:1883, MQTT-over-WebSockets on localhost:9001 (browser
+# frontends). Point at another broker with MQTT_BROKER=tcp://host:1883.
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./docker/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+
+  autoterm:
+    build:
+      context: .
+      args:
+        VERSION: ${VERSION:-docker}
+    restart: unless-stopped
+    depends_on:
+      - mosquitto
+    environment:
+      MQTT_BROKER: ${MQTT_BROKER:-tcp://mosquitto:1883}
+      DEVICE_MODE: virtual
+      LOG_LEVEL: info
+      LOG_FORMAT: console
