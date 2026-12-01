@@ -45,7 +45,7 @@ The default `<prefix>` is `autoterm` (`mqtt.topic_prefix`).
 - `operation`: `off` | `heating` | `ventilation`. An empty object `{}` (or `"off"`) sends the shutdown command immediately.
 - `mode` (optional, heating): the heater control mode, sharing the temperature-source vocabulary — `1` = regulate to setpoint by heater internal sensor, `2` = by panel sensor, `3` = by external air sensor, `4` = manual power (runs at the set power level). Without `mode`, the heater's temperature-source setting decides. The mode applies until the next `operation/set`.
 
-Selecting `heating`/`ventilation` only stores the desired mode; the device command is sent on the next `settings/power_level/set` (level 0 = lowest speed, not off).
+Selecting `heating`/`ventilation` only stores the desired mode; the device command is sent on the next `settings/power_level/set` (level 0 = lowest speed, not off). The stored operation starts as `off` when the controller starts, so a power level alone never starts the heater; select an operation first.
 
 `<prefix>/controller/operation/state` - Current operation (retained, JSON `{"operation": ...}`).
 

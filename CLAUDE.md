@@ -26,7 +26,7 @@ go test ./internal/frame -run TestName   # single test
 ## Gotchas
 
 - `controller/operation/set` with `heating`/`ventilation` only stores the desired operation; the device command goes out on the next `controller/settings/power_level/set`. Off (`{}` or `{"operation":"off"}`) sends `0x03` immediately.
-- Power level `0` is the lowest speed, never off.
+- Power level `0` is the lowest speed, never off. The stored operation starts as `off` at controller start, so `power_level/set` alone can never start the heater.
 - The `0x01` start command is built only by `handler.HeatingStartFromSettings`, for both the native and the climate path. Its payload mirrors the settings payload: mode = temperature source (or the explicit `mode` from `operation/set`), setpoint, ventilation = `wait_mode`.
 - The temperature source decides what the heater regulates by. The heater switches the source in hardware; the controller only sends the selection and mirrors that source's reading. Never invent fallback chains between sensors.
 - The MQTT client id is always `vanxpi-autoterm-controller-<suffix>`; only the suffix is configurable (`MQTT_CLIENT_ID_SUFFIX`, default hostname). Duplicate ids make brokers kick both clients in a loop.

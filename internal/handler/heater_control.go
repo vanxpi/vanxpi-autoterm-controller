@@ -93,7 +93,9 @@ func HandleHeatingFrame(tpcs topics.Topics, frame []byte) (interface{}, error) {
 // Current operation mode state
 var (
 	currentModeMu sync.RWMutex
-	currentMode   string = "heating" // default mode
+	// Starts as "off": a power level alone must never start the heater
+	// after a controller restart; an operation has to be selected first.
+	currentMode string = "off"
 )
 
 // RegisterModeHandler subscribes to `operation/set` and manages the

@@ -6,7 +6,7 @@ The controller talks to the heater over its serial (UART) control line and takes
 
 ![Home Assistant dashboard built on the controller's entities: thermostat card, power level, heater status and telemetry](docs/images/home-assistant.jpg)
 
-*Example Home Assistant dashboard using the controller's entities.*
+*A Home Assistant dashboard using the controller's entities — see [docs/home-assistant.md](docs/home-assistant.md) for a ready-to-paste view and automations.*
 
 ## Features
 
@@ -85,7 +85,7 @@ With MQTT discovery enabled (the default) the controller appears in Home Assista
 - **Autoterm2MQTT Controller** — the virtual control panel: thermostat card, operation, power level, temperature source, "Ventilation on standby", panel temperature, diagnostics toggle, connection state
 - **Autoterm Air 2D** — heater telemetry: status, temperatures, voltage, fan, fuel pump, errors, firmware
 
-To regulate on a room sensor of your choice, set the temperature source to `panel` and push that sensor's value into the "Panel temperature" entity (e.g. with an automation).
+To regulate on a room sensor of your choice, set the temperature source to `panel` and push that sensor's value into the "Panel temperature" entity. [docs/home-assistant.md](docs/home-assistant.md) has the entity list, a dashboard view to paste, and automations for this, including a safety stop when the sensor goes silent.
 
 ### MQTT
 
@@ -101,6 +101,7 @@ mosquitto_pub -t autoterm/controller/operation/set -m '{}'
 
 ## Documentation
 
+- [docs/home-assistant.md](docs/home-assistant.md) — entities, dashboard example, automations
 - [docs/topics.md](docs/topics.md) — MQTT topics and payloads
 - [docs/protocol.md](docs/protocol.md) — serial protocol: framing, message list, per-command details, fault codes
 - [docs/development.md](docs/development.md) — building, testing, virtual heater, releasing
