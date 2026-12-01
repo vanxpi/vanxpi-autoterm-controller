@@ -4,6 +4,10 @@ Control an **Autoterm Air 2D** diesel heater over **MQTT**, with native **Home A
 
 The controller talks to the heater over its serial (UART) control line and takes over the role of the physical control panel: MQTT commands become heater protocol frames, and heater responses are published back as MQTT state. Home Assistant discovers it automatically as a thermostat plus telemetry sensors.
 
+![Home Assistant dashboard built on the controller's entities: thermostat card, power level, heater status and telemetry](docs/images/home-assistant.jpg)
+
+*Example Home Assistant dashboard using the controller's entities.*
+
 ## Features
 
 - Start/stop heating and ventilation, set power level (0–9), temperature setpoint, regulation source (panel / external sensor / manual power) and "ventilation on standby"
